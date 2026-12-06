@@ -36,7 +36,7 @@ export function Checkpoint({ sectionId, cp }: { sectionId: string; cp: CP }) {
   const { save, progress } = useSession();
   const done = progress[sectionId]?.code_completed;
   return (
-    <section className="my-12 rounded-md border border-rule bg-white" aria-label="Code checkpoint">
+    <section className="my-12 rounded-md border border-rule bg-card" aria-label="Code checkpoint">
       <header className="flex items-center gap-2 border-b border-rule px-5 py-3">
         <TerminalSquare size={18} strokeWidth={1.5} className="text-cobalt" />
         <h2 className="font-serif text-xl font-semibold">{cp.title}</h2>
@@ -91,7 +91,7 @@ function Runner({ sectionId, cp, onPass }: { sectionId: string; cp: CP; onPass: 
             requestAnimationFrame(() => { t.selectionStart = t.selectionEnd = s + 4; });
           }
         }}
-        className="block min-h-[260px] w-full resize-y rounded border border-charcoal bg-charcoal p-4 font-mono text-[13.5px] leading-relaxed text-[#E6E6E1] outline-none focus:border-cobalt"
+        className="block min-h-[260px] w-full resize-y rounded border border-rule bg-charcoal p-4 font-mono text-[13.5px] leading-relaxed text-[#E6E6E1] outline-none focus:border-cobalt"
         style={{ height: `${Math.min(34, Math.max(12, code.split("\n").length + 2)) * 1.6}rem` }} />
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button className="btn" onClick={() => run(false)} disabled={state === "loading" || state === "running"}><Play size={14} strokeWidth={1.5} /> Run</button>
@@ -101,7 +101,7 @@ function Runner({ sectionId, cp, onPass }: { sectionId: string; cp: CP; onPass: 
           {state === "loading" ? "starting Python (first run takes ~5 s)…" : state === "running" ? "running…" : state === "pass" ? "passed" : state === "fail" ? "not yet" : ""}
         </span>
       </div>
-      {out && <pre className={`mt-3 max-h-80 overflow-auto rounded border p-3 font-mono text-[12.5px] leading-relaxed ${state === "fail" ? "border-amber bg-[#FDF3E6]" : state === "pass" ? "border-[#2F7D4F] bg-[#EDF6F0]" : "border-rule bg-stone"}`}>{out}</pre>}
+      {out && <pre className={`mt-3 max-h-80 overflow-auto rounded border p-3 font-mono text-[12.5px] leading-relaxed ${state === "fail" ? "border-amber bg-warn-tint" : state === "pass" ? "border-ok bg-ok-tint" : "border-rule bg-stone"}`}>{out}</pre>}
       {note && <p className="mt-2 text-xs text-slate">{note}</p>}
     </div>
   );

@@ -64,7 +64,7 @@ export function Dashboard() {
           <button className="btn" onClick={async () => { await postJSON("/api/mentor/logout", {}); setAuthed(false); }}><LogOut size={14} strokeWidth={1.5} /> Exit</button>
         </div>
       </div>
-      {d.storage !== "supabase" && <p className="mt-4 rounded border border-amber bg-[#FDF3E6] px-3 py-2 text-sm">Storage: local file (Supabase variables not set). Data here is not shared across deployments.</p>}
+      {d.storage !== "supabase" && <p className="mt-4 rounded border border-amber bg-warn-tint px-3 py-2 text-sm">Storage: local file (Supabase variables not set). Data here is not shared across deployments.</p>}
 
       <div className="mt-6 flex items-center gap-2">
         <Search size={15} strokeWidth={1.5} className="text-slate" />
@@ -72,7 +72,7 @@ export function Dashboard() {
         <span className="text-xs text-slate">Idle more than 5 days is flagged in amber. PINs are stored hashed: use Reset to set a temporary one.</span>
       </div>
 
-      <div className="mt-3 overflow-x-auto rounded-md border border-rule bg-white">
+      <div className="mt-3 overflow-x-auto rounded-md border border-rule bg-card">
         <table className="w-full text-[13px]">
           <thead><tr className="border-b border-rule bg-stone text-left">
             {cols.map(([k, l]) => (

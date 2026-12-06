@@ -29,7 +29,7 @@ export function SectionList({ sections, current }: { sections: S[]; current?: st
     <ul className="grid gap-0.5">
       {sections.map((s) => (
         <li key={s.id}>
-          <Link href={s.href} className={`flex items-center gap-2 rounded px-2 py-1 text-[13.5px] no-underline ${current === s.id ? "bg-white text-ink shadow-[inset_2px_0_0_var(--color-cobalt)]" : "text-slate hover:text-ink"}`}>
+          <Link href={s.href} className={`flex items-center gap-2 rounded px-2 py-1 text-[13.5px] no-underline ${current === s.id ? "bg-stone text-ink shadow-[inset_2px_0_0_var(--color-cobalt)]" : "text-slate hover:text-ink"}`}>
             <Tick id={s.id} /> <span>{s.title}</span>
           </Link>
         </li>

@@ -28,7 +28,7 @@ export function Quiz({ sectionId, questions: raw }: { sectionId: string; questio
     setNote(await save(sectionId, { quiz_score: score }));
   }
   return (
-    <section className="my-12 rounded-md border border-rule bg-white" aria-label="Self-check quiz">
+    <section className="my-12 rounded-md border border-rule bg-card" aria-label="Self-check quiz">
       <header className="flex items-baseline justify-between border-b border-rule px-5 py-3">
         <h2 className="font-serif text-xl font-semibold">Self-check</h2>
         <span className="font-mono text-xs text-slate">{questions.length} questions · pass at 70%{best != null ? ` · best ${best}%` : ""}</span>
@@ -40,14 +40,14 @@ export function Quiz({ sectionId, questions: raw }: { sectionId: string; questio
             <div className="grid gap-1.5">
               {q.options.map((o, j) => {
                 const chosen = pick[i] === j, right = j === q.answer;
-                const tone = !done ? (chosen ? "border-cobalt bg-[#EEF2FD]" : "border-rule hover:border-[#C9C6BA]")
-                  : right ? "border-[#2F7D4F] bg-[#EDF6F0]" : chosen ? "border-amber bg-[#FDF3E6]" : "border-rule opacity-70";
+                const tone = !done ? (chosen ? "border-cobalt bg-select-tint" : "border-rule hover:border-rule-strong")
+                  : right ? "border-ok bg-ok-tint" : chosen ? "border-amber bg-warn-tint" : "border-rule opacity-70";
                 return (
                   <button key={j} type="button" disabled={done} onClick={() => setPick(pick.map((p, k) => (k === i ? j : p)))}
                     className={`flex items-start gap-2 rounded border px-3 py-2 text-left text-[15px] ${tone}`}>
                     <span className="mt-0.5 font-mono text-xs text-slate">{String.fromCharCode(65 + j)}</span>
                     <span className="flex-1"><InlineMd>{o}</InlineMd></span>
-                    {done && right && <Check size={16} strokeWidth={1.5} className="mt-1 text-[#2F7D4F]" aria-label="correct answer" />}
+                    {done && right && <Check size={16} strokeWidth={1.5} className="mt-1 text-ok" aria-label="correct answer" />}
                     {done && chosen && !right && <X size={16} strokeWidth={1.5} className="mt-1 text-amber" aria-label="your answer, incorrect" />}
                   </button>
                 );
@@ -63,7 +63,7 @@ export function Quiz({ sectionId, questions: raw }: { sectionId: string; questio
         ) : (
           <>
             <span className="font-mono text-sm">{score}%</span>
-            <span className={`text-sm ${score >= 70 ? "text-[#2F7D4F]" : "text-amber"}`}>{score >= 70 ? "Passed" : "Not yet: re-read the flagged parts and retry"}</span>
+            <span className={`text-sm ${score >= 70 ? "text-ok" : "text-amber"}`}>{score >= 70 ? "Passed" : "Not yet: re-read the flagged parts and retry"}</span>
             <button className="btn ml-auto" onClick={() => { setDone(false); setPick(questions.map(() => null)); setNote(null); }}><RotateCcw size={14} strokeWidth={1.5} /> Retry</button>
           </>
         )}
